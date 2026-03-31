@@ -1,0 +1,10 @@
+services:
+  noip:
+    image: noipcom/noip-duc
+    container_name: noip-ddns
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    network_mode: "host"
