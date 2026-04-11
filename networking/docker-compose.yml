@@ -1,10 +1,9 @@
-services:
-  noip:
-    image: noipcom/noip-duc
-    container_name: noip-ddns
-    restart: unless-stopped
+version: "3.8"
 
+services:
+  cloudflare-ddns:
+    image: favonia/cloudflare-ddns:latest
+    container_name: cloudflare-ddns
+    restart: unless-stopped
     env_file:
       - .env
-
-    network_mode: "host"
